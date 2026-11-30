@@ -43,5 +43,6 @@ for q in ['@media (prefers-reduced-motion: reduce){','@media (prefers-reduced-mo
     html=html.replace(q,'@media (prefers-reduced-motion: kept-on-purpose){')
 _r="const RED=matchMedia('(prefers-reduced-motion:reduce)').matches,"
 assert _r in html; html=html.replace(_r,'const RED=false,')
+import copytext as _c;html=_c.apply(html)
 open(out,'w',encoding='utf-8').write(html)
 print('ok',len(html))
