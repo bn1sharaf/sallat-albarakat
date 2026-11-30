@@ -161,3 +161,7 @@ html[lang=ar] #contact .big{line-height:1.25}
   box-shadow:none}
  .b-settle{align-content:end}
 }
+
+/* brand wordmarks used in place of a typed name */
+.ch h3 img.wm{display:block;height:clamp(96px,11vw,190px);width:auto;max-width:100%}
+.ch .big img.wm{height:.95em;width:auto;display:block}

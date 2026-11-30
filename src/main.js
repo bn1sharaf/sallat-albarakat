@@ -13,7 +13,7 @@ chs.innerHTML=[0,1,2,3,4].map(i=>`<article class="ch s${i}" id="b${i}" aria-labe
  <span class="big" aria-hidden="true" data-i="b${i}n"></span></div></article>`).join('');
 $$('.scene img').forEach(im=>im.addEventListener('error',()=>{if(im.dataset.fb){im.src=IM[im.dataset.fb];im.dataset.fb=''}}));
 const CH=$$('.ch');
-$('#mq').innerHTML=[0,1].map(()=>[0,1,2,3,4].map(i=>`<span class="f${i}">${T.en['b'+i+'n']}<i></i></span>`).join('')).join('');
+$('#mq').innerHTML=[0,1].map(()=>[0,1,2,3,4].map(i=>`<span class="f${i}">${T.en['b'+i+'n'].replace(/<img[^>]*alt="([^"]*)"[^>]*>/,'$1')}<i></i></span>`).join('')).join('');
 let stateW=[];
 function txt(){$$('[data-i]').forEach(e=>{const v=T[lang][e.dataset.i];if(v!==undefined)e.innerHTML=v});
  const s=$('#state');s.innerHTML=s.textContent.split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');stateW=$$('#state .w');news();onScroll()}

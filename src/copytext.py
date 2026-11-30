@@ -44,6 +44,9 @@ R = [
      "ab_l:'نجمع تحت مظلتنا علامات غذائية متنوعة، لكل منها هويتها ونكهتها الخاصة، يجمعها الشغف بالجودة وصناعة تجارب تستحق التكرار.'"),
     ("ab_l:'Sallat Albarakat builds and runs food brands that people return to, from a pizza house with roots in 1958 to artful cakes and tarts.'",
      "ab_l:'Under our umbrella we bring together a variety of food brands, each with its own identity and flavor, united by a passion for quality and for creating experiences worth repeating.'"),
+    # Nashmiya name shown as its official wordmark
+    ("b2n:'Nashmiya'", "b2n:'<img class=\"wm\" src=\"assets/nashmiya-logo.png\" alt=\"Nashmiya\">'"),
+    ("b2n:'نشمية'", "b2n:'<img class=\"wm\" src=\"assets/nashmiya-logo.png\" alt=\"نشمية\">'"),
 ]
 
 
