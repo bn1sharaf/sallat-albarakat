@@ -57,3 +57,22 @@ def robust_fail(hs):
     """Any video failure (blob blocked, decode error) tries the direct file once before giving up."""
     assert FAIL_HEAD in hs
     return hs.replace(FAIL_HEAD, FAIL_HEAD + "    if (!this.directTried && this.video) { this.directVideo(); return; }\n", 1)
+
+
+def ignore_reduced_motion_js(hs):
+    """The hero scrub is driven by the visitor's own scrolling, so keep it even with OS 'reduce motion' on."""
+    g = "    '(prefers-reduced-motion: reduce)'\n"
+    assert g in hs
+    hs = hs.replace(g, "", 1)
+    for s in ["if (e.matches) self.pinToFinalStates();\n      else ", "if (mq.matches) this.pinToFinalStates();"]:
+        assert s in hs, s
+        hs = hs.replace(s, "/* reduced motion: hero scrub kept on purpose */", 1)
+    return hs
+
+
+def ignore_reduced_motion_css(css):
+    import re
+    pat = re.escape('@media (prefers-reduced-motion: reduce){') + r'\n  #hero\{height:auto\}.*?\n\}\n'
+    css, n = re.subn(pat, '', css, count=1, flags=re.S)
+    assert n == 1
+    return css

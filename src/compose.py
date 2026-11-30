@@ -16,7 +16,7 @@ css=re.sub(r':root\{.*?\n\}','',css,count=1,flags=re.S)
 css=css.replace('body{background:var(--canvas);color:var(--text-primary);font-family:var(--font-body);margin:0}','')
 css=re.sub(r'\.chip\{.*?\}\n','',css,flags=re.S)
 css=re.sub(r'(?<![\w-])\.ring\b','.hring',css)
-sys.path.insert(0,S+'v2');import hsfix;css=hsfix.scrub_everywhere_css(css)
+sys.path.insert(0,S+'v2');import hsfix;css=hsfix.ignore_reduced_motion_css(hsfix.scrub_everywhere_css(css))
 heroc=open(S+'build/design.css',encoding='utf-8').read().replace('@media (max-width:720px),(orientation:portrait) and (max-width:1024px),(orientation:portrait) and (pointer:coarse),(orientation:landscape) and (pointer:coarse) and (max-height:560px),(prefers-reduced-motion:reduce){.cue','@media (prefers-reduced-motion:reduce){.cue')
 site=open(S+'v2/site.css',encoding='utf-8').read()
 body=open(S+'v2/body.html',encoding='utf-8').read().replace('%%HERO%%',open(S+'build/hero.html',encoding='utf-8').read())
@@ -31,12 +31,17 @@ T=T.replace("const T={en:{","const T={en:{"+en,1).replace("ar:{n1:","ar:{"+ar+"n
 js=g(217,217)+'\n'+T+'\n'+g(235,254)+'\n'+g(255,255)+'\n'+open(S+'v2/main.js',encoding='utf-8').read()+'\n'+g(343,379)
 hs=open(SK+'hero-scrub.js',encoding='utf-8').read()
 hs=re.sub(r'/\*!.*?\*/','',hs,count=1,flags=re.S)
-sys.path.insert(0,S+'v2');import hsfix;hs=hsfix.robust_fail(hsfix.scrub_everywhere_js(hsfix.fix(hs)))
+sys.path.insert(0,S+'v2');import hsfix;hs=hsfix.ignore_reduced_motion_js(hsfix.robust_fail(hsfix.scrub_everywhere_js(hsfix.fix(hs))))
 init="""
 (function(){var h=HeroScrub.init({src:'assets/hero-scrub.mp4',poster:'assets/hero-poster.jpg',bytes:%s,ring:'.hring'});
 function resplit(){document.querySelectorAll('#hero [data-split]').forEach(function(e){delete e.dataset.splitDone});h.splitText()}
 document.getElementById('lang').addEventListener('click',resplit);})();
 """%nbytes
 html=head+'\n'+newsadm+'\n'+css+'\n'+heroc+'\n'+site+'\n</style>\n</head>\n<body>\n'+body+'\n<script>\n'+js+'\n</script>\n<script>'+hs+init+'</script>\n</body>\n</html>\n'
+# Owner's choice: keep the full motion design even when the OS asks to reduce motion.
+for q in ['@media (prefers-reduced-motion: reduce){','@media (prefers-reduced-motion:reduce){','@media(prefers-reduced-motion:reduce){']:
+    html=html.replace(q,'@media (prefers-reduced-motion: kept-on-purpose){')
+_r="const RED=matchMedia('(prefers-reduced-motion:reduce)').matches,"
+assert _r in html; html=html.replace(_r,'const RED=false,')
 open(out,'w',encoding='utf-8').write(html)
 print('ok',len(html))

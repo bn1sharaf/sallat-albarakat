@@ -241,10 +241,6 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
    hero-scrub.js, or one side loads the assets the other side hides. */
 .static-hero{display:none}
 
-@media (prefers-reduced-motion: reduce){
-  #hero{height:auto}#hero-stage{position:relative;height:100svh}
-  .band{display:none}.static-hero{display:grid}.hring{display:none}
-}
 
 /* Scrub-capable but merely SHORT (a shallow desktop window, not a phone):
    keep the scrub, hide the small scroll-driven overlays that have no room. */
@@ -253,7 +249,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 /* ---------------------------------------------------- reduced motion, all */
 /* Honored COMPLETELY: elements and pseudos, every delay zeroed, every
    choreographed element shown in its final finished state. */
-@media (prefers-reduced-motion: reduce){
+@media (prefers-reduced-motion: kept-on-purpose){
   *,*::before,*::after{
     animation-duration:.001ms!important;animation-iteration-count:1!important;
     transition-duration:.001ms!important;transition-delay:0s!important;
@@ -315,7 +311,7 @@ html[dir=rtl] .b-alt::before{inset:auto auto -10% -10%;background:radial-gradien
 .static-hero h1 span{display:block}.static-hero h1 .o{color:#FFB36B}
 .static-hero p{max-width:40ch;color:var(--text-secondary);margin-bottom:22px}
 .static-hero .btn{text-shadow:none}
-@media (prefers-reduced-motion:reduce){.cue{display:none}}
+@media (prefers-reduced-motion: kept-on-purpose){.cue{display:none}}
 .static-hero{--endimg:url(assets/hero-ending.jpg)}
 .band>*{position:relative}
 .band h1,.band h2,.static-hero h1{text-wrap:balance}
@@ -456,7 +452,7 @@ footer small{color:var(--muted)}#adl{color:var(--muted);font-size:13px}
 .rev{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1.2s var(--eo);transition-delay:calc(var(--d,0)*100ms)}.rev.in{opacity:1;transform:none}
 /* progress line */
 .prog{position:fixed;inset:0 0 auto;height:2px;z-index:70;background:var(--or);transform-origin:0 50%;transform:scaleX(var(--p,0))}html[dir=rtl] .prog{transform-origin:100% 50%}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.rev,.ch .rv{opacity:1;transform:none}.state .w{opacity:1}.ch .in{transform:none!important;filter:none!important}}
+@media (prefers-reduced-motion: kept-on-purpose){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.rev,.ch .rv{opacity:1;transform:none}.state .w{opacity:1}.ch .in{transform:none!important;filter:none!important}}
 /* fixes */
 #brands .disp{max-width:14ch}
 html[dir=rtl] .stats b{text-align:right}
@@ -624,7 +620,7 @@ $('#mq').innerHTML=[0,1].map(()=>[0,1,2,3,4].map(i=>`<span class="f${i}">${T.en[
 let stateW=[];
 function txt(){$$('[data-i]').forEach(e=>{const v=T[lang][e.dataset.i];if(v!==undefined)e.innerHTML=v});
  const s=$('#state');s.innerHTML=s.textContent.split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');stateW=$$('#state .w');news();onScroll()}
-const RED=matchMedia('(prefers-reduced-motion:reduce)').matches,MOB=()=>innerWidth<=860;
+const RED=false,MOB=()=>innerWidth<=860;
 const nav=$('#nav'),prog=$('.prog'),hero=$('#hero'),tbl=$('#tableimg');let tk=false;
 function onScroll(){if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;const y=scrollY,vh=innerHeight;
  nav.classList.toggle('solid',y>Math.max(80,hero.offsetHeight-vh-40));
@@ -705,7 +701,6 @@ initDb();
   // The five static-hero gates. These strings must stay character-for-character
   // identical to the ones in hero-scrub.css or one side loads what the other hides.
   var GATES = [
-    '(prefers-reduced-motion: reduce)'
   ];
 
   var clamp = function (v, lo, hi) { return Math.min(hi, Math.max(lo, v)); };
@@ -1133,12 +1128,11 @@ initDb();
     var self = this;
     var mq = matchMedia('(prefers-reduced-motion: reduce)');
     var fn = function (e) {
-      if (e.matches) self.pinToFinalStates();
-      else self.applyHeroMode();
+      /* reduced motion: hero scrub kept on purpose */self.applyHeroMode();
     };
     if (mq.addEventListener) mq.addEventListener('change', fn);
     else mq.addListener(fn);
-    if (mq.matches) this.pinToFinalStates();
+    /* reduced motion: hero scrub kept on purpose */
   };
 
   /* ----------------------------------------------------------- visibility */
