@@ -39,6 +39,11 @@ R = [
     ("b4t:'Cakes and tarts, made like art.'", "b4t:'French details, and a taste worth celebrating.'"),
     ("b4d:'Refined desserts presented as small works of art, wrapped in a Parisian dream.'",
      "b4d:'Refined desserts crafted with skill and artistic touches, uniting beautiful presentation with wonderful taste. Inspired by French taste, to make every piece an exceptional moment.'"),
+    # About statement
+    ("ab_l:'نبني وندير علامات غذائية يرجع لها الناس، من بيت بيتزا جذوره من 1958 إلى كيك وتارت بلمسة فنية.'",
+     "ab_l:'نجمع تحت مظلتنا علامات غذائية متنوعة، لكل منها هويتها ونكهتها الخاصة، يجمعها الشغف بالجودة وصناعة تجارب تستحق التكرار.'"),
+    ("ab_l:'Sallat Albarakat builds and runs food brands that people return to, from a pizza house with roots in 1958 to artful cakes and tarts.'",
+     "ab_l:'Under our umbrella we bring together a variety of food brands, each with its own identity and flavor, united by a passion for quality and for creating experiences worth repeating.'"),
 ]
 
 
