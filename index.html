@@ -241,22 +241,6 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
    hero-scrub.js, or one side loads the assets the other side hides. */
 .static-hero{display:none}
 
-@media (max-width: 720px){
-  #hero{height:auto}#hero-stage{position:relative;height:100svh}
-  .band{display:none}.static-hero{display:grid}.hring{display:none}
-}
-@media (orientation: portrait) and (max-width: 1024px){
-  #hero{height:auto}#hero-stage{position:relative;height:100svh}
-  .band{display:none}.static-hero{display:grid}.hring{display:none}
-}
-@media (orientation: portrait) and (pointer: coarse){
-  #hero{height:auto}#hero-stage{position:relative;height:100svh}
-  .band{display:none}.static-hero{display:grid}.hring{display:none}
-}
-@media (orientation: landscape) and (pointer: coarse) and (max-height: 560px){
-  #hero{height:auto}#hero-stage{position:relative;height:100svh}
-  .band{display:none}.static-hero{display:grid}.hring{display:none}
-}
 @media (prefers-reduced-motion: reduce){
   #hero{height:auto}#hero-stage{position:relative;height:100svh}
   .band{display:none}.static-hero{display:grid}.hring{display:none}
@@ -331,7 +315,7 @@ html[dir=rtl] .b-alt::before{inset:auto auto -10% -10%;background:radial-gradien
 .static-hero h1 span{display:block}.static-hero h1 .o{color:#FFB36B}
 .static-hero p{max-width:40ch;color:var(--text-secondary);margin-bottom:22px}
 .static-hero .btn{text-shadow:none}
-@media (max-width:720px),(orientation:portrait) and (max-width:1024px),(orientation:portrait) and (pointer:coarse),(orientation:landscape) and (pointer:coarse) and (max-height:560px),(prefers-reduced-motion:reduce){.cue{display:none}}
+@media (prefers-reduced-motion:reduce){.cue{display:none}}
 .static-hero{--endimg:url(assets/hero-ending.jpg)}
 .band>*{position:relative}
 .band h1,.band h2,.static-hero h1{text-wrap:balance}
@@ -721,10 +705,6 @@ initDb();
   // The five static-hero gates. These strings must stay character-for-character
   // identical to the ones in hero-scrub.css or one side loads what the other hides.
   var GATES = [
-    '(max-width: 720px)',
-    '(orientation: portrait) and (max-width: 1024px)',
-    '(orientation: portrait) and (pointer: coarse)',
-    '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)',
     '(prefers-reduced-motion: reduce)'
   ];
 

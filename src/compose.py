@@ -16,7 +16,8 @@ css=re.sub(r':root\{.*?\n\}','',css,count=1,flags=re.S)
 css=css.replace('body{background:var(--canvas);color:var(--text-primary);font-family:var(--font-body);margin:0}','')
 css=re.sub(r'\.chip\{.*?\}\n','',css,flags=re.S)
 css=re.sub(r'(?<![\w-])\.ring\b','.hring',css)
-heroc=open(S+'build/design.css',encoding='utf-8').read()
+sys.path.insert(0,S+'v2');import hsfix;css=hsfix.scrub_everywhere_css(css)
+heroc=open(S+'build/design.css',encoding='utf-8').read().replace('@media (max-width:720px),(orientation:portrait) and (max-width:1024px),(orientation:portrait) and (pointer:coarse),(orientation:landscape) and (pointer:coarse) and (max-height:560px),(prefers-reduced-motion:reduce){.cue','@media (prefers-reduced-motion:reduce){.cue')
 site=open(S+'v2/site.css',encoding='utf-8').read()
 body=open(S+'v2/body.html',encoding='utf-8').read().replace('%%HERO%%',open(S+'build/hero.html',encoding='utf-8').read())
 T=g(218,233)
@@ -30,7 +31,7 @@ T=T.replace("const T={en:{","const T={en:{"+en,1).replace("ar:{n1:","ar:{"+ar+"n
 js=g(217,217)+'\n'+T+'\n'+g(235,254)+'\n'+g(255,255)+'\n'+open(S+'v2/main.js',encoding='utf-8').read()+'\n'+g(343,379)
 hs=open(SK+'hero-scrub.js',encoding='utf-8').read()
 hs=re.sub(r'/\*!.*?\*/','',hs,count=1,flags=re.S)
-sys.path.insert(0,S+'v2');import hsfix;hs=hsfix.fix(hs)
+sys.path.insert(0,S+'v2');import hsfix;hs=hsfix.scrub_everywhere_js(hsfix.fix(hs))
 init="""
 (function(){var h=HeroScrub.init({src:'assets/hero-scrub.mp4',poster:'assets/hero-poster.jpg',bytes:%s,ring:'.hring'});
 function resplit(){document.querySelectorAll('#hero [data-split]').forEach(function(e){delete e.dataset.splitDone});h.splitText()}

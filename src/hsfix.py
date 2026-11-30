@@ -20,3 +20,31 @@ DIRECT = """  // Fallback when the blob fetch fails (file://, blocked fetch): po
 def fix(hs):
     assert OLD in hs and ANCHOR in hs
     return hs.replace(OLD, NEW).replace(ANCHOR, DIRECT + ANCHOR, 1)
+
+
+SIZE_GATES = [
+    "'(max-width: 720px)',\n",
+    "'(orientation: portrait) and (max-width: 1024px)',\n",
+    "'(orientation: portrait) and (pointer: coarse)',\n",
+    "'(orientation: landscape) and (pointer: coarse) and (max-height: 560px)',\n",
+]
+
+
+def scrub_everywhere_js(hs):
+    """Keep the scroll scrub on phones and narrow windows; only reduced motion stays static."""
+    for g in SIZE_GATES:
+        i = hs.index(g)
+        j = hs.rindex('\n', 0, i) + 1
+        hs = hs[:j] + hs[i + len(g):]
+    return hs
+
+
+def scrub_everywhere_css(css):
+    import re
+    for q in ['(max-width: 720px)', '(orientation: portrait) and (max-width: 1024px)',
+              '(orientation: portrait) and (pointer: coarse)',
+              '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)']:
+        pat = re.escape('@media ' + q + '{') + r'\n.*?\n.*?\n\}\n'
+        css, n = re.subn(pat, '', css, count=1, flags=re.S)
+        assert n == 1, q
+    return css
