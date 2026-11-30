@@ -21,7 +21,6 @@ const RED=matchMedia('(prefers-reduced-motion:reduce)').matches,MOB=()=>innerWid
 const nav=$('#nav'),prog=$('.prog'),hero=$('#hero'),tbl=$('#tableimg');let tk=false;
 function onScroll(){if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;const y=scrollY,vh=innerHeight;
  nav.classList.toggle('solid',y>Math.max(80,hero.offsetHeight-vh-40));
- {const hp=y/Math.max(1,hero.offsetHeight-vh),f=$('#hero .hfirst');if(f)f.style.setProperty('--fo',(1-Math.min(1,Math.max(0,(hp-.015)/.06))).toFixed(3))}
  prog.style.setProperty('--p',(y/Math.max(1,document.documentElement.scrollHeight-vh)).toFixed(4));
  if(RED)return;
  if(!MOB())CH.forEach((c,i)=>{const n=CH[i+1],inn=c.firstElementChild;let k=0;if(n){const t=n.getBoundingClientRect().top;k=Math.min(1,Math.max(0,1-t/vh))}
