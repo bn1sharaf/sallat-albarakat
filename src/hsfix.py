@@ -48,3 +48,12 @@ def scrub_everywhere_css(css):
         css, n = re.subn(pat, '', css, count=1, flags=re.S)
         assert n == 1, q
     return css
+
+
+FAIL_HEAD = "  HeroScrub.prototype.failVideo = function () {\n    if (this.failed) return;\n"
+
+
+def robust_fail(hs):
+    """Any video failure (blob blocked, decode error) tries the direct file once before giving up."""
+    assert FAIL_HEAD in hs
+    return hs.replace(FAIL_HEAD, FAIL_HEAD + "    if (!this.directTried && this.video) { this.directVideo(); return; }\n", 1)

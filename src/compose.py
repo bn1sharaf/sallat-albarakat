@@ -31,7 +31,7 @@ T=T.replace("const T={en:{","const T={en:{"+en,1).replace("ar:{n1:","ar:{"+ar+"n
 js=g(217,217)+'\n'+T+'\n'+g(235,254)+'\n'+g(255,255)+'\n'+open(S+'v2/main.js',encoding='utf-8').read()+'\n'+g(343,379)
 hs=open(SK+'hero-scrub.js',encoding='utf-8').read()
 hs=re.sub(r'/\*!.*?\*/','',hs,count=1,flags=re.S)
-sys.path.insert(0,S+'v2');import hsfix;hs=hsfix.scrub_everywhere_js(hsfix.fix(hs))
+sys.path.insert(0,S+'v2');import hsfix;hs=hsfix.robust_fail(hsfix.scrub_everywhere_js(hsfix.fix(hs)))
 init="""
 (function(){var h=HeroScrub.init({src:'assets/hero-scrub.mp4',poster:'assets/hero-poster.jpg',bytes:%s,ring:'.hring'});
 function resplit(){document.querySelectorAll('#hero [data-split]').forEach(function(e){delete e.dataset.splitDone});h.splitText()}

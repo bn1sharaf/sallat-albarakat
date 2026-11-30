@@ -1059,6 +1059,7 @@ initDb();
 
   HeroScrub.prototype.failVideo = function () {
     if (this.failed) return;
+    if (!this.directTried && this.video) { this.directVideo(); return; }
     this.failed = true;
     // An honest scroll cue, never a stuck ring.
     if (this.ring) this.ring.classList.add('is-failed');
@@ -1195,7 +1196,7 @@ initDb();
   };
 })(window);
 
-(function(){var h=HeroScrub.init({src:'assets/hero-scrub.mp4',poster:'assets/hero-poster.jpg',bytes:8172820,ring:'.hring'});
+(function(){var h=HeroScrub.init({src:'assets/hero-scrub.mp4',poster:'assets/hero-poster.jpg',bytes:5258803,ring:'.hring'});
 function resplit(){document.querySelectorAll('#hero [data-split]').forEach(function(e){delete e.dataset.splitDone});h.splitText()}
 document.getElementById('lang').addEventListener('click',resplit);})();
 </script>
