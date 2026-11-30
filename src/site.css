@@ -150,3 +150,6 @@ html[lang=ar] #contact .big{line-height:1.25}
  .nav ul a{display:block;padding:12px 10px;opacity:1}
  .nav.open ul{opacity:1;visibility:visible;transform:none}
  .nav.open{background:rgba(19,13,8,.97)}}
+
+/* opening frame: the real Pizza Inn photo, dissolving into the video as you scroll */
+#hero-stage .hfirst{position:absolute;inset:0;background:#1c1208 url(assets/hero-first.jpg) center/cover no-repeat;opacity:var(--fo,1);pointer-events:none;will-change:opacity}

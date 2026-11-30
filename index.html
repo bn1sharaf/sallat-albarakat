@@ -469,6 +469,9 @@ html[lang=ar] #contact .big{line-height:1.25}
  .nav.open ul{opacity:1;visibility:visible;transform:none}
  .nav.open{background:rgba(19,13,8,.97)}}
 
+/* opening frame: the real Pizza Inn photo, dissolving into the video as you scroll */
+#hero-stage .hfirst{position:absolute;inset:0;background:#1c1208 url(assets/hero-first.jpg) center/cover no-repeat;opacity:var(--fo,1);pointer-events:none;will-change:opacity}
+
 </style>
 </head>
 <body>
@@ -485,6 +488,7 @@ html[lang=ar] #contact .big{line-height:1.25}
  <div id="hero-stage">
   <div class="poster" aria-hidden="true"></div>
   <video id="hero-video" preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
+  <div class="hfirst" aria-hidden="true"></div>
   <div class="scrim" aria-hidden="true"></div>
   <div class="band b-open" data-from="0.00" data-to="0.22" data-entrance="approach">
    <p class="eyebrow" data-i="hk0"></p>
@@ -624,6 +628,7 @@ const RED=false,MOB=()=>innerWidth<=860;
 const nav=$('#nav'),prog=$('.prog'),hero=$('#hero'),tbl=$('#tableimg');let tk=false;
 function onScroll(){if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;const y=scrollY,vh=innerHeight;
  nav.classList.toggle('solid',y>Math.max(80,hero.offsetHeight-vh-40));
+ {const hp=y/Math.max(1,hero.offsetHeight-vh),f=$('#hero .hfirst');if(f)f.style.setProperty('--fo',(1-Math.min(1,Math.max(0,(hp-.015)/.06))).toFixed(3))}
  prog.style.setProperty('--p',(y/Math.max(1,document.documentElement.scrollHeight-vh)).toFixed(4));
  if(RED)return;
  if(!MOB())CH.forEach((c,i)=>{const n=CH[i+1],inn=c.firstElementChild;let k=0;if(n){const t=n.getBoundingClientRect().top;k=Math.min(1,Math.max(0,1-t/vh))}
