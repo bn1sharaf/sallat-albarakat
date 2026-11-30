@@ -151,3 +151,13 @@ html[lang=ar] #contact .big{line-height:1.25}
  .nav.open ul{opacity:1;visibility:visible;transform:none}
  .nav.open{background:rgba(19,13,8,.97)}}
 
+
+/* portrait phones: show the whole video frame, on a blurred backdrop of itself */
+@media (orientation:portrait){
+ #hero-stage{background:#1c1208}
+ #hero-stage .poster{filter:blur(26px) brightness(.42) saturate(1.15);transform:scale(1.35)}
+ #hero-video{inset:auto 0 auto 0;top:max(84px,18svh);width:100%;height:56.25vw;object-fit:cover;
+  -webkit-mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent);
+  box-shadow:none}
+ .b-settle{align-content:end}
+}
