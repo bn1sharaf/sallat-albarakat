@@ -1,0 +1,25 @@
+name = "bb-admin"
+main = "src/worker.js"
+compatibility_date = "2026-01-01"
+
+# The control panel lives on its own subdomain (b-basket.com must be on this Cloudflare account).
+routes = [{ pattern = "admin.b-basket.com", custom_domain = true }]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bb-news"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[vars]
+# Websites allowed to read the public news feed (comma separated).
+ALLOWED_ORIGINS = "https://new.b-basket.com,https://b-basket.com,https://www.b-basket.com"
+# Shown as "View site" inside the panel.
+SITE_URL = "https://new.b-basket.com"
+# PBKDF2 rounds for passwords (max 100000 on Cloudflare). Lower only if login hits a CPU-limit error.
+PBKDF2_ITERS = "100000"
+# SETUP_TOKEN is a secret: set it in the dashboard (Worker > Settings > Variables and Secrets) or
+#   npx wrangler secret put SETUP_TOKEN

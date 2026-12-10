@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const API = 'api/admin.php';
+const API = 'api/admin';
 const BR = [
   {id: -1, ar: 'المجموعة', en: 'Group'}, {id: 0, ar: 'بيتزا ان', en: 'Pizza Inn'}, {id: 1, ar: 'مستر شارك', en: 'Mr Charc'},
   {id: 2, ar: 'نشمية', en: 'Nashmiya'}, {id: 3, ar: 'د. باستا', en: 'Dr Pasta'}, {id: 4, ar: 'لي جور', en: 'Les Jours'}
@@ -15,7 +15,7 @@ const TR = {
   edit: 'تعديل', del: 'حذف', del_ok: 'تأكيد الحذف؟', none: 'ما فيه أخبار بعد. اضغط «خبر جديد» وابدأ.', none_f: 'ما فيه نتائج لهذا البحث.',
   back: 'رجوع', save: 'حفظ', saving: 'جاري الحفظ…', saved: 'تم الحفظ', deleted: 'تم الحذف', sure_leave: 'عندك تغييرات ما انحفظت. تبي تطلع؟',
   brand: 'العلامة', date: 'التاريخ', status: 'الحالة', title: 'العنوان', summary: 'الملخص (يظهر على البطاقة)', body: 'نص الخبر',
-  ar_s: 'بالعربي', en_s: 'بالإنجليزي', sec_ar: 'النص العربي', sec_en: 'النص الإنجليزي', img: 'صورة الخبر', img_h: 'اختياري. إذا ما رفعت صورة تظهر صورة العلامة الافتراضية. JPG أو PNG أو WebP حتى {mb} ميجا.',
+  ar_s: 'بالعربي', en_s: 'بالإنجليزي', sec_ar: 'النص العربي', sec_en: 'النص الإنجليزي', img: 'صورة الخبر', img_h: 'اختياري. إذا ما رفعت صورة تظهر صورة العلامة الافتراضية. JPG أو PNG أو WebP، وتتصغّر تلقائيًا قبل الرفع.',
   img_pick: 'اختر صورة', img_change: 'تغيير الصورة', img_rm: 'إزالة', img_up: 'جاري الرفع…', img_none: 'بدون صورة', preview: 'معاينة تقريبية', prev_h: 'الشكل النهائي على الموقع قد يختلف قليلًا.',
   read_more: 'اقرأ المزيد ←', pw_t: 'تغيير كلمة المرور', pw_old: 'كلمة المرور الحالية', pw_new: 'كلمة المرور الجديدة', pw_done: 'تم تغيير كلمة المرور',
   load: 'جاري التحميل…',
@@ -23,8 +23,8 @@ const TR = {
    bad_login: 'اسم المستخدم أو كلمة المرور غير صحيحة', locked: 'محاولات كثيرة. حاول بعد {m} دقيقة.', setup_done: 'الإعداد تم من قبل. سجّل الدخول.', not_setup: 'لازم تنشئ الحساب أول.',
    auth_required: 'انتهت الجلسة. سجّل الدخول من جديد.', bad_csrf: 'انتهت صلاحية الصفحة. أعد تحميلها وحاول مرة ثانية.', bad_origin: 'طلب مرفوض.',
    invalid: 'في حقل بياناته غير صحيحة.', too_long: 'النص أطول من المسموح ({max} حرف).', need_title: 'اكتب عنوان الخبر بالعربي أو بالإنجليزي.', not_found: 'العنصر غير موجود.',
-   limit: 'وصلت الحد الأقصى المسموح.', upload_big: 'الصورة أكبر من الحد المسموح ({mb} ميجا).', upload_type: 'نوع الصورة غير مدعوم. استخدم JPG أو PNG أو WebP.', upload_dims: 'أبعاد الصورة كبيرة جدًا.',
-   upload_failed: 'فشل رفع الصورة.', no_gd: 'الاستضافة ما تدعم معالجة الصور (GD). فعّلها من cPanel.', server: 'خطأ في الخادم.', network: 'تعذّر الاتصال بالخادم.', too_big: 'الطلب كبير جدًا.', bad_request: 'طلب غير صحيح.', method: 'طلب غير صحيح.'}
+   limit: 'وصلت الحد الأقصى المسموح.', upload_big: 'الصورة كبيرة جدًا حتى بعد الضغط. جرّب صورة أصغر.', upload_type: 'نوع الصورة غير مدعوم. استخدم JPG أو PNG أو WebP.', upload_dims: 'أبعاد الصورة كبيرة جدًا.',
+   upload_failed: 'فشل رفع الصورة.', server: 'خطأ في الخادم.', network: 'تعذّر الاتصال بالخادم.', too_big: 'الطلب كبير جدًا.', bad_request: 'طلب غير صحيح.', method: 'طلب غير صحيح.'}
  },
  en: {
   app: 'News control panel', news: 'News', pass_nav: 'Password', site: 'View site', logout: 'Sign out', lang: 'العربية',
@@ -35,7 +35,7 @@ const TR = {
   edit: 'Edit', del: 'Delete', del_ok: 'Confirm delete?', none: 'No stories yet. Press “New story” to start.', none_f: 'Nothing matches this search.',
   back: 'Back', save: 'Save', saving: 'Saving…', saved: 'Saved', deleted: 'Deleted', sure_leave: 'You have unsaved changes. Leave anyway?',
   brand: 'Brand', date: 'Date', status: 'Status', title: 'Title', summary: 'Summary (shown on the card)', body: 'Story text',
-  ar_s: 'Arabic', en_s: 'English', sec_ar: 'Arabic text', sec_en: 'English text', img: 'Story image', img_h: 'Optional. Without one the brand default image is used. JPG, PNG or WebP up to {mb} MB.',
+  ar_s: 'Arabic', en_s: 'English', sec_ar: 'Arabic text', sec_en: 'English text', img: 'Story image', img_h: 'Optional. Without one the brand default image is used. JPG, PNG or WebP, resized automatically before upload.',
   img_pick: 'Choose image', img_change: 'Change image', img_rm: 'Remove', img_up: 'Uploading…', img_none: 'No image', preview: 'Approximate preview', prev_h: 'The final look on the website may differ slightly.',
   read_more: 'Read more →', pw_t: 'Change password', pw_old: 'Current password', pw_new: 'New password', pw_done: 'Password changed',
   load: 'Loading…',
@@ -43,8 +43,8 @@ const TR = {
    bad_login: 'Wrong username or password', locked: 'Too many attempts. Try again in {m} min.', setup_done: 'Setup was already done. Sign in.', not_setup: 'Create the account first.',
    auth_required: 'Session ended. Please sign in again.', bad_csrf: 'This page expired. Reload it and try again.', bad_origin: 'Request refused.',
    invalid: 'One of the fields is not valid.', too_long: 'Text is too long (max {max} characters).', need_title: 'Write a title in Arabic or English.', not_found: 'Item not found.',
-   limit: 'Limit reached.', upload_big: 'The image is over the limit ({mb} MB).', upload_type: 'Unsupported image type. Use JPG, PNG or WebP.', upload_dims: 'The image dimensions are too large.',
-   upload_failed: 'Image upload failed.', no_gd: 'The hosting has no image support (GD). Enable it in cPanel.', server: 'Server error.', network: 'Could not reach the server.', too_big: 'Request too large.', bad_request: 'Bad request.', method: 'Bad request.'}
+   limit: 'Limit reached.', upload_big: 'The image is still too large after compression. Try a smaller one.', upload_type: 'Unsupported image type. Use JPG, PNG or WebP.', upload_dims: 'The image dimensions are too large.',
+   upload_failed: 'Image upload failed.', server: 'Server error.', network: 'Could not reach the server.', too_big: 'Request too large.', bad_request: 'Bad request.', method: 'Bad request.'}
  }
 };
 const S = {lang: 'ar', csrf: '', setup: false, auth: false, user: '', site: '', maxUpload: 5242880, news: [], view: 'list', f: {q: '', b: 'all', s: 'all'}, ed: null, dirty: false, pvLang: 'ar', busy: false, ready: false};
@@ -80,8 +80,8 @@ function errMsg(e) {
 /* ---------- API ---------- */
 async function api(a, opt) {
   opt = opt || {};
-  const init = {method: opt.body !== undefined || opt.form ? 'POST' : 'GET', credentials: 'same-origin', headers: {'X-CSRF-Token': S.csrf}};
-  if (opt.form) init.body = opt.form; else if (opt.body !== undefined) { init.headers['Content-Type'] = 'application/json'; init.body = JSON.stringify(opt.body); }
+  const init = {method: opt.body !== undefined || opt.form || opt.raw ? 'POST' : 'GET', credentials: 'same-origin', headers: {'X-CSRF-Token': S.csrf}};
+  if (opt.raw) { init.method = 'POST'; init.headers['Content-Type'] = opt.raw.type; init.body = opt.raw; } else if (opt.form) init.body = opt.form; else if (opt.body !== undefined) { init.headers['Content-Type'] = 'application/json'; init.body = JSON.stringify(opt.body); }
   let r, j;
   try { r = await fetch(API + '?a=' + a, init); j = await r.json(); } catch (e) { const x = new Error('network'); x.code = 'network'; throw x; }
   if (!j || j.ok !== true) {
@@ -96,6 +96,31 @@ async function loadState() {
   Object.assign(S, {setup: j.setup, auth: j.auth, user: j.user || '', csrf: j.csrf, site: j.site || '', maxUpload: j.maxUpload || S.maxUpload, ready: true});
 }
 async function loadNews() { S.news = (await api('list')).news; }
+
+/* ---------- image: shrink in the browser (max 1600px, under ~900 KB) before upload ---------- */
+async function shrink(file) {
+  const bad = c => { const x = new Error(c); x.code = c; return x; };
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) throw bad('upload_type');
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(bad('upload_type')); i.src = url; });
+    const w = img.naturalWidth, hh = img.naturalHeight;
+    if (!w || !hh || w * hh > 60e6) throw bad('upload_type');
+    const sc = Math.min(1, 1600 / Math.max(w, hh)), cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(hh * sc));
+    const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    const g = c.getContext('2d'); g.drawImage(img, 0, 0, cw, ch);
+    const toB = (type, q) => new Promise(r => c.toBlob(r, type, q));
+    let b = await toB('image/webp', 0.85);
+    if (!b || b.type !== 'image/webp') {
+      g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#fff'; g.fillRect(0, 0, cw, ch); g.globalCompositeOperation = 'source-over';
+      b = await toB('image/jpeg', 0.85);
+    }
+    for (let q = 0.75; b && b.size > 900000 && q > 0.3; q -= 0.1) b = await toB(b.type, q);
+    if (!b) throw bad('upload_failed');
+    if (b.size > 1000000) throw bad('upload_big');
+    return b;
+  } finally { URL.revokeObjectURL(url); }
+}
 
 /* ---------- pieces ---------- */
 const logo = cls => h('img', {class: cls || 'lg', src: 'logo.png', alt: 'Blessings Basket'});
@@ -220,7 +245,7 @@ function editView() {
     const f = file.files[0]; file.value = ''; if (!f) return; er.textContent = '';
     if (f.size > S.maxUpload) { er.textContent = errMsg({code: 'upload_big'}); return; }
     pick.disabled = true; pick.textContent = T('img_up');
-    try { const fd = new FormData(); fd.append('file', f); const j = await api('upload', {form: fd}); s.img = j.img; s.imgUrl = j.imgUrl; touch(); }
+    try { const blob = await shrink(f); const j = await api('upload', {raw: blob}); s.img = j.img; s.imgUrl = j.imgUrl; touch(); }
     catch (e) { er.textContent = errMsg(e); } finally { pick.disabled = false; paintImg(); }
   });
   const save = h('button', {class: 'btn pr', type: 'button'}, T('save'));
