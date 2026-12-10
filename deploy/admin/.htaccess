@@ -1,0 +1,11 @@
+Options -Indexes
+DirectoryIndex index.html
+<IfModule mod_headers.c>
+  Header set X-Frame-Options "DENY"
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "no-referrer"
+  Header set X-Robots-Tag "noindex, nofollow"
+  Header set Content-Security-Policy "default-src 'self'; img-src 'self' data: https:; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+</IfModule>
+# Do NOT add an "always redirect to https" rule here: Cloudflare already handles it,
+# and a second redirect creates an infinite loop when Cloudflare SSL is in Flexible mode.

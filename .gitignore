@@ -1,0 +1,6 @@
+# Never commit the live control-panel settings, data or uploads
+deploy/admin/api/config.php
+deploy/admin/data/*
+!deploy/admin/data/.htaccess
+deploy/admin/uploads/*
+!deploy/admin/uploads/.htaccess

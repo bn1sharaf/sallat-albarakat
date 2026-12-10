@@ -1,0 +1,15 @@
+---
+# cPanel > Git Version Control > Deploy HEAD Commit
+# Copies deploy/site -> ~/public_html/new  and  deploy/admin -> ~/public_html/admin
+# It never overwrites api/config.php, data/ or uploads/ on the server.
+deployment:
+  tasks:
+    - export SITE=$HOME/public_html/new
+    - export ADMIN=$HOME/public_html/admin
+    - /bin/mkdir -p $SITE $ADMIN/api $ADMIN/data $ADMIN/uploads
+    - /bin/cp -R deploy/site/. $SITE/
+    - /bin/cp deploy/admin/index.html deploy/admin/app.js deploy/admin/app.css deploy/admin/logo.png deploy/admin/robots.txt deploy/admin/.htaccess $ADMIN/
+    - /bin/cp deploy/admin/api/_lib.php deploy/admin/api/admin.php deploy/admin/api/news.php deploy/admin/api/.htaccess deploy/admin/api/config.example.php $ADMIN/api/
+    - /bin/cp deploy/admin/data/.htaccess $ADMIN/data/
+    - /bin/cp deploy/admin/uploads/.htaccess $ADMIN/uploads/
+    - '[ -f $ADMIN/api/config.php ] || sed "s/CHANGE_ME_SETUP_TOKEN/$(head -c 32 /dev/urandom | base64 | tr -dc A-Za-z0-9 | head -c 24)/" deploy/admin/api/config.example.php > $ADMIN/api/config.php'
