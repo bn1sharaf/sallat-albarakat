@@ -1,1 +1,1 @@
-window.SITE_CONFIG={newsApi:"https://admin.b-basket.com/api/news"};
+window.SITE_CONFIG={newsApi:"https://adminw.b-basket.com/api/news"};

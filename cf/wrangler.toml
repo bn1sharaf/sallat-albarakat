@@ -3,7 +3,7 @@ main = "src/worker.js"
 compatibility_date = "2026-01-01"
 
 # The control panel lives on its own subdomain (b-basket.com must be on this Cloudflare account).
-routes = [{ pattern = "admin.b-basket.com", custom_domain = true }]
+routes = [{ pattern = "adminw.b-basket.com", custom_domain = true }]
 
 [assets]
 directory = "./public"
