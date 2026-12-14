@@ -12,7 +12,7 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "bb-news"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "34296d3f-4e53-4d68-a009-c55899c3f178"
 
 [vars]
 # Websites allowed to read the public news feed (comma separated).
