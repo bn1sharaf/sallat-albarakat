@@ -1,0 +1,20 @@
+Options -Indexes
+DirectoryIndex index.html
+# STAGING: keep the site out of search engines. Delete this block at launch.
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex, nofollow"
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+<FilesMatch "\.(js|html)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.(jpg|png|mp4|webp)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json
+</IfModule>
+<IfModule mod_mime.c>
+AddType video/mp4 .mp4
+</IfModule>

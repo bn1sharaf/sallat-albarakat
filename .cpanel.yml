@@ -1,0 +1,9 @@
+---
+# cPanel > Git Version Control > Deploy HEAD Commit
+# Copies the public website (deploy/site) to ~/public_html/new  (new.b-basket.com).
+# The control panel is NOT here: it runs on Cloudflare (see cf/).
+deployment:
+  tasks:
+    - export SITE=$HOME/public_html/new
+    - /bin/mkdir -p $SITE
+    - /bin/cp -R deploy/site/. $SITE/

@@ -1,0 +1,4 @@
+node_modules/
+cf/.wrangler/
+cf/.dev.vars
+.dev.vars
