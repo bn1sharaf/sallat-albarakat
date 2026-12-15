@@ -19,6 +19,10 @@ const TR = {
   img_pick: 'اختر صورة', img_change: 'تغيير الصورة', img_rm: 'إزالة', img_up: 'جاري الرفع…', img_none: 'بدون صورة', preview: 'معاينة تقريبية', prev_h: 'الشكل النهائي على الموقع قد يختلف قليلًا.',
   read_more: 'اقرأ المزيد ←', pw_t: 'تغيير كلمة المرور', pw_old: 'كلمة المرور الحالية', pw_new: 'كلمة المرور الجديدة', pw_done: 'تم تغيير كلمة المرور',
   load: 'جاري التحميل…',
+  leads: 'الطلبات', lead_none: 'ما وصل أي طلب بعد.', lead_none_f: 'ما فيه نتائج لهذا الفلتر.', lead_new: 'جديد', lead_done: 'تم التعامل', lead_mark: 'تم التعامل', lead_reopen: 'إعادة فتح',
+  lead_all_t: 'كل الأنواع', lead_ref: 'رقم الطلب', lead_phone: 'الجوال', lead_email: 'البريد', lead_company: 'الشركة', lead_msg: 'التفاصيل',
+  lt: {sale: 'عرض علامة للبيع', intl: 'جلب علامة عالمية', partner: 'اقتراح شراكة', site: 'موقع للإيجار', quote: 'طلب عرض سعر'},
+  lf: {brand: 'اسم العلامة', city: 'المدينة', country: 'بلد المنشأ', district: 'الحي', area: 'المساحة (م²)', link: 'رابط العقار', date: 'تاريخ المناسبة', guests: 'عدد الحضور', budget: 'الميزانية', brands: 'العلامات المطلوبة'},
   e: {bad_token: 'رمز الإعداد غير صحيح', bad_user: 'اسم المستخدم غير مقبول', weak_password: 'كلمة المرور ضعيفة: 10 أحرف على الأقل وفيها حرف ورقم', mismatch: 'كلمتا المرور غير متطابقتين',
    bad_login: 'اسم المستخدم أو كلمة المرور غير صحيحة', locked: 'محاولات كثيرة. حاول بعد {m} دقيقة.', setup_done: 'الإعداد تم من قبل. سجّل الدخول.', not_setup: 'لازم تنشئ الحساب أول.',
    auth_required: 'انتهت الجلسة. سجّل الدخول من جديد.', bad_csrf: 'انتهت صلاحية الصفحة. أعد تحميلها وحاول مرة ثانية.', bad_origin: 'طلب مرفوض.',
@@ -39,6 +43,10 @@ const TR = {
   img_pick: 'Choose image', img_change: 'Change image', img_rm: 'Remove', img_up: 'Uploading…', img_none: 'No image', preview: 'Approximate preview', prev_h: 'The final look on the website may differ slightly.',
   read_more: 'Read more →', pw_t: 'Change password', pw_old: 'Current password', pw_new: 'New password', pw_done: 'Password changed',
   load: 'Loading…',
+  leads: 'Requests', lead_none: 'No requests yet.', lead_none_f: 'Nothing matches this filter.', lead_new: 'New', lead_done: 'Handled', lead_mark: 'Mark handled', lead_reopen: 'Reopen',
+  lead_all_t: 'All types', lead_ref: 'Reference', lead_phone: 'Mobile', lead_email: 'Email', lead_company: 'Company', lead_msg: 'Details',
+  lt: {sale: 'Brand for sale', intl: 'International brand', partner: 'Partnership', site: 'Site for rent', quote: 'Quote request'},
+  lf: {brand: 'Brand', city: 'City', country: 'Country of origin', district: 'District', area: 'Area (m²)', link: 'Property link', date: 'Event date', guests: 'Guests', budget: 'Budget', brands: 'Brands required'},
   e: {bad_token: 'The setup code is wrong', bad_user: 'That username is not allowed', weak_password: 'Weak password: at least 10 characters, with a letter and a digit', mismatch: 'The passwords do not match',
    bad_login: 'Wrong username or password', locked: 'Too many attempts. Try again in {m} min.', setup_done: 'Setup was already done. Sign in.', not_setup: 'Create the account first.',
    auth_required: 'Session ended. Please sign in again.', bad_csrf: 'This page expired. Reload it and try again.', bad_origin: 'Request refused.',
@@ -47,7 +55,7 @@ const TR = {
    upload_failed: 'Image upload failed.', server: 'Server error.', network: 'Could not reach the server.', too_big: 'Request too large.', bad_request: 'Bad request.', method: 'Bad request.'}
  }
 };
-const S = {lang: 'ar', csrf: '', setup: false, auth: false, user: '', site: '', maxUpload: 5242880, news: [], view: 'list', f: {q: '', b: 'all', s: 'all'}, ed: null, dirty: false, pvLang: 'ar', busy: false, ready: false};
+const S = {lang: 'ar', csrf: '', setup: false, auth: false, user: '', site: '', maxUpload: 5242880, news: [], view: 'list', leads: [], lf: {s: 'all', t: 'all'}, f: {q: '', b: 'all', s: 'all'}, ed: null, dirty: false, pvLang: 'ar', busy: false, ready: false};
 try { const l = localStorage.getItem('bbl'); if (l === 'en' || l === 'ar') S.lang = l; } catch (e) {}
 const T = k => TR[S.lang][k];
 const fmt = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => (o && o[k] != null ? o[k] : ''));
@@ -95,7 +103,7 @@ async function loadState() {
   const j = await api('state');
   Object.assign(S, {setup: j.setup, auth: j.auth, user: j.user || '', csrf: j.csrf, site: j.site || '', maxUpload: j.maxUpload || S.maxUpload, ready: true});
 }
-async function loadNews() { S.news = (await api('list')).news; }
+async function loadNews() { S.news = (await api('list')).news; try { S.leads = (await api('leads')).leads; } catch (e) { S.leads = []; } }
 
 /* ---------- image: shrink in the browser (max 1600px, under ~900 KB) before upload ---------- */
 async function shrink(file) {
@@ -165,7 +173,7 @@ function loginView() {
 function shell(main) {
   const nav = (id, label) => h('button', {class: 'nv', type: 'button', 'aria-current': S.view === id || (id === 'list' && S.view === 'edit') ? 'page' : null, onclick: () => go(id)}, label);
   const side = h('aside', {class: 'sb'}, h('div', {class: 'brand'}, logo('')), h('h2', null, T('app')),
-    nav('list', T('news')), nav('pass', T('pass_nav')),
+    nav('list', T('news')), nav('leads', T('leads') + (S.leads.some(l => l.st === 'new') ? ' (' + S.leads.filter(l => l.st === 'new').length + ')' : '')), nav('pass', T('pass_nav')),
     S.site ? h('a', {class: 'nv', href: S.site, target: '_blank', rel: 'noopener'}, T('site') + ' ↗') : null,
     h('div', {class: 'sp'}), h('div', {class: 'who'}, S.user), langBtn('btn sm gh'),
     h('button', {class: 'btn sm gh', type: 'button', onclick: async () => { try { await api('logout', {body: {}}); } catch (e) {} S.auth = false; S.news = []; await loadState().catch(() => {}); render(); }}, T('logout')));
@@ -277,6 +285,51 @@ function editView() {
       h('div', {class: 'pvw'}, h('div', {class: 'row'}, h('b', null, T('preview')), tabs), pvBox, h('small', null, T('prev_h')))));
 }
 
+/* ---------- requests (partnership / quote form) ---------- */
+function leadCard(l) {
+  const rows = [];
+  const add2 = (k, v, href) => { if (v) rows.push(h('div', {class: 'lr'}, h('span', null, k), href ? h('a', {href, dir: 'ltr'}, v) : h('b', null, v))); };
+  add2(T('lead_phone'), l.phone, 'tel:' + l.phone.replace(/[^0-9+]/g, ''));
+  add2(T('lead_email'), l.email, l.email ? 'mailto:' + l.email : '');
+  add2(T('lead_company'), l.company);
+  for (const k of Object.keys(l.f || {})) {
+    const v = k === 'brands' ? l.f[k].map(i => brName(i)).join('، ') : String(l.f[k]);
+    if (k === 'link') add2(T('lf')[k], v, /^https?:\/\//i.test(v) ? v : ''); else add2(T('lf')[k] || k, v);
+  }
+  const st = h('button', {class: 'btn sm', type: 'button'}, l.st === 'new' ? T('lead_mark') : T('lead_reopen'));
+  st.onclick = async () => { st.disabled = true; try { const n = l.st === 'new' ? 'done' : 'new'; await api('lead_set', {body: {id: l.id, st: n}}); l.st = n; render(); } catch (e) { toast(errMsg(e), true); st.disabled = false; } };
+  const del = h('button', {class: 'btn sm dg', type: 'button'}, T('del')); let t;
+  del.onclick = async () => {
+    if (!del.classList.contains('cf')) { del.classList.add('cf'); del.textContent = T('del_ok'); t = setTimeout(() => { del.classList.remove('cf'); del.textContent = T('del'); }, 3500); return; }
+    clearTimeout(t); del.disabled = true;
+    try { await api('lead_del', {body: {id: l.id}}); S.leads = S.leads.filter(x => x.id !== l.id); toast(T('deleted')); render(); } catch (e) { toast(errMsg(e), true); del.disabled = false; }
+  };
+  const when = new Date(l.created * 1000).toLocaleString(S.lang === 'ar' ? 'ar-SA-u-ca-gregory' : 'en-GB', {dateStyle: 'medium', timeStyle: 'short'});
+  return h('li', {class: 'lc' + (l.st === 'new' ? ' nw' : '')},
+    h('div', {class: 'lh'}, h('b', null, l.name), h('span', {class: 'chip ' + (l.st === 'new' ? 'dr' : 'pb')}, l.st === 'new' ? T('lead_new') : T('lead_done')),
+      h('span', {class: 'chip'}, T('lt')[l.type] || l.type), h('small', null, T('lead_ref') + ' ' + l.ref + ' · ' + when)),
+    h('div', {class: 'lg2'}, rows),
+    l.message ? h('p', {class: 'lm'}, l.message) : null,
+    h('div', {class: 'ac2'}, st, del));
+}
+function leadsView() {
+  const list = h('ul', {class: 'list'});
+  const fill = () => {
+    const r = S.leads.filter(l => (S.lf.s === 'all' || l.st === S.lf.s) && (S.lf.t === 'all' || l.type === S.lf.t));
+    list.replaceChildren(...(r.length ? r.map(leadCard) : [h('li', {class: 'empty'}, S.leads.length ? T('lead_none_f') : T('lead_none'))]));
+  };
+  const sel = (opts, cur, on) => { const s = h('select', {onchange: e => on(e.target.value)}, opts.map(([v, l]) => h('option', {value: v}, l))); s.value = String(cur); return s; };
+  const nw = S.leads.filter(l => l.st === 'new').length;
+  const view = h('div', null,
+    h('div', {class: 'top'}, h('h1', null, T('leads'))),
+    h('div', {class: 'stats'}, stat(S.leads.length, T('total')), stat(nw, T('lead_new')), stat(S.leads.length - nw, T('lead_done'))),
+    h('div', {class: 'filters'},
+      sel([['all', T('all_s')], ['new', T('lead_new')], ['done', T('lead_done')]], S.lf.s, v => { S.lf.s = v; fill(); }),
+      sel([['all', T('lead_all_t')], ...Object.keys(T('lt')).map(k => [k, T('lt')[k]])], S.lf.t, v => { S.lf.t = v; fill(); })),
+    list);
+  fill(); return view;
+}
+
 /* ---------- password ---------- */
 function passView() {
   const er = h('p', {class: 'er', role: 'alert'});
@@ -294,12 +347,12 @@ function passView() {
 /* ---------- main ---------- */
 function render() {
   document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
-  document.title = T('app') + ' | Sallat Albarakat';
+  document.title = T('app') + ' | Blessings Basket';
   let v;
   if (!S.ready) v = h('p', {class: 'boot'}, T('load'));
   else if (!S.setup) v = setupView();
   else if (!S.auth) v = loginView();
-  else v = shell(S.view === 'edit' && S.ed ? editView() : S.view === 'pass' ? passView() : listView());
+  else v = shell(S.view === 'edit' && S.ed ? editView() : S.view === 'pass' ? passView() : S.view === 'leads' ? leadsView() : listView());
   root.replaceChildren(v);
 }
 addEventListener('beforeunload', e => { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });

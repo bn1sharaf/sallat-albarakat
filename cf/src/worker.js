@@ -26,6 +26,7 @@ export default {
     const url = new URL(req.url);
     try {
       if (url.pathname === '/api/news') return await publicNews(req, env, url);
+      if (url.pathname === '/api/lead') return await publicLead(req, env);
       if (url.pathname === '/api/admin') return await adminApi(req, env, url);
       if (url.pathname.startsWith('/img/')) return await image(req, env, url, ctx);
       return await env.ASSETS.fetch(req);
@@ -60,6 +61,101 @@ async function publicNews(req, env, url) {
   if (req.method !== 'GET' && req.method !== 'HEAD') fail('method', 405);
   const { results } = await env.DB.prepare("SELECT * FROM news WHERE st='pub' ORDER BY d DESC, u DESC").all();
   return json({ ok: true, news: results.map((r) => rowToStory(r, url.origin, false)) }, 200, { ...cors, 'Cache-Control': 'public, max-age=60' });
+}
+
+/* ---------- partnership / quote requests (public form -> D1, read in the panel) ---------- */
+let leadsReady = false;
+async function ensureLeads(env) {
+  if (leadsReady) return;
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS leads (id TEXT PRIMARY KEY, created INTEGER NOT NULL, type TEXT NOT NULL, name TEXT NOT NULL, company TEXT NOT NULL DEFAULT \'\', phone TEXT NOT NULL, email TEXT NOT NULL DEFAULT \'\', message TEXT NOT NULL DEFAULT \'\', extra TEXT NOT NULL DEFAULT \'{}\', lang TEXT NOT NULL DEFAULT \'ar\', st TEXT NOT NULL DEFAULT \'new\')').run();
+  await env.DB.prepare('CREATE INDEX IF NOT EXISTS leads_c ON leads (created DESC)').run();
+  leadsReady = true;
+}
+const LEAD_TYPES = {
+  sale: ['brand', 'city'],
+  intl: ['brand', 'country'],
+  partner: [],
+  site: ['city', 'district', 'area', 'link'],
+  quote: ['city', 'date', 'guests', 'budget', 'brands'],
+};
+async function windowCount(env, key, windowSec, max) {
+  const now = nowSec();
+  const e = await env.DB.prepare('SELECT c,t FROM rate WHERE k=?').bind(key).first();
+  let c = 1, t = now;
+  if (e && e.t >= now - windowSec) { if (e.c >= max) fail('rate_limited', 429); c = e.c + 1; t = e.t; }
+  await env.DB.prepare('INSERT INTO rate(k,c,t,l) VALUES(?,?,?,0) ON CONFLICT(k) DO UPDATE SET c=excluded.c,t=excluded.t,l=0').bind(key, c, t).run();
+}
+function cleanLead(b) {
+  const type = b.type;
+  if (typeof type !== 'string' || !Object.prototype.hasOwnProperty.call(LEAD_TYPES, type)) fail('invalid', 422, { field: 'type' });
+  const name = cleanText(b.name, 80, false, 'name'); if (ulen(name) < 2) fail('invalid', 422, { field: 'name' });
+  const phone = cleanText(b.phone, 24, false, 'phone');
+  if (!/^[+0-9][0-9 +()-]{6,22}$/.test(phone)) fail('invalid', 422, { field: 'phone' });
+  const email = cleanText(b.email, 120, false, 'email');
+  if (email && !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(email)) fail('invalid', 422, { field: 'email' });
+  const company = cleanText(b.company, 100, false, 'company');
+  const message = cleanText(b.message, 2000, true, 'message');
+  if (b.consent !== true) fail('invalid', 422, { field: 'consent' });
+  const src = b.f && typeof b.f === 'object' && !Array.isArray(b.f) ? b.f : {};
+  const extra = {};
+  for (const k of LEAD_TYPES[type]) {
+    const v = src[k];
+    if (k === 'brands') {
+      if (v == null) continue;
+      if (!Array.isArray(v) || v.length > 5 || !v.every((x) => Number.isInteger(x) && x >= 0 && x <= 4)) fail('invalid', 422, { field: 'brands' });
+      if (v.length) extra.brands = [...new Set(v)].sort();
+      continue;
+    }
+    const s = cleanText(v, 200, false, k); if (!s) continue;
+    if (k === 'date' && !/^\d{4}-\d{2}-\d{2}$/.test(s)) fail('invalid', 422, { field: k });
+    if (k === 'guests' && !/^\d{1,6}$/.test(s)) fail('invalid', 422, { field: k });
+    if (k === 'area' && !/^\d{1,7}$/.test(s)) fail('invalid', 422, { field: k });
+    if (k === 'link' && !/^https?:\/\/[^\s<>"']{3,190}$/i.test(s)) fail('invalid', 422, { field: k });
+    extra[k] = s;
+  }
+  if (type === 'quote' && !extra.city) fail('invalid', 422, { field: 'city' });
+  if ((type === 'sale' || type === 'intl') && !extra.brand) fail('invalid', 422, { field: 'brand' });
+  if (type === 'site' && !extra.city) fail('invalid', 422, { field: 'city' });
+  if (type === 'partner' && !message && !company) fail('invalid', 422, { field: 'message' });
+  const lang = b.lang === 'en' ? 'en' : 'ar';
+  return { type, name, phone, email, company, message, extra, lang };
+}
+async function publicLead(req, env) {
+  const o = req.headers.get('Origin') || '';
+  const allowed = String(env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
+  const ok = o && allowed.includes(o);
+  const cors = { Vary: 'Origin' };
+  if (ok) { cors['Access-Control-Allow-Origin'] = o; cors['Access-Control-Allow-Methods'] = 'POST, OPTIONS'; cors['Access-Control-Allow-Headers'] = 'Content-Type'; cors['Access-Control-Max-Age'] = '600'; }
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+  if (req.method !== 'POST') fail('method', 405);
+  if (!ok) fail('bad_origin', 403);
+  try {
+    const b = await readLeadBody(req);
+    // bots: a filled honeypot or an instant submit gets a fake success and nothing is stored
+    if ((typeof b.website === 'string' && b.website !== '') || !(+b.ms >= 2500)) return json({ ok: true, ref: 'BB-' + rand(3).toUpperCase() }, 200, { ...cors, 'Cache-Control': 'no-store' });
+    const c = cleanLead(b);
+    await ensureLeads(env);
+    const ip = await ipKey(req);
+    await windowCount(env, 'lead:' + ip, 3600, 5);
+    await windowCount(env, 'lead:g', 86400, 300);
+    const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM leads').first();
+    if (n.n >= 5000) fail('limit', 409);
+    const id = rand(8);
+    await env.DB.prepare('INSERT INTO leads(id,created,type,name,company,phone,email,message,extra,lang,st) VALUES(?,?,?,?,?,?,?,?,?,?,?)')
+      .bind(id, nowSec(), c.type, c.name, c.company, c.phone, c.email, c.message, JSON.stringify(c.extra), c.lang, 'new').run();
+    return json({ ok: true, ref: 'BB-' + id.slice(0, 6).toUpperCase() }, 200, { ...cors, 'Cache-Control': 'no-store' });
+  } catch (e) {
+    if (e instanceof Fail) return json({ ok: false, error: e.code, ...e.extra }, e.status, { ...cors, 'Cache-Control': 'no-store' });
+    throw e;
+  }
+}
+async function readLeadBody(req) {
+  const len = +(req.headers.get('Content-Length') || 0); if (len > 16384) fail('too_big', 413);
+  if (!/application\/json/i.test(req.headers.get('Content-Type') || '')) fail('bad_request');
+  const t = await req.text(); if (t.length > 16384) fail('too_big', 413);
+  let j; try { j = JSON.parse(t); } catch (e) { fail('bad_request'); }
+  if (!j || typeof j !== 'object' || Array.isArray(j)) fail('bad_request');
+  return j;
 }
 
 /* ---------- images ---------- */
@@ -306,6 +402,34 @@ async function adminApi(req, env, url) {
       if (!row) fail('not_found', 404);
       await env.DB.prepare('DELETE FROM news WHERE id=?').bind(id).run();
       if (row.img) await env.DB.prepare('DELETE FROM images WHERE id=? AND id NOT IN (SELECT img FROM news WHERE img<>\'\')').bind(row.img).run();
+      return out({ ok: true });
+    }
+    case 'leads': {
+      if (req.method !== 'GET') fail('method', 405);
+      await needAuth(req, env);
+      await ensureLeads(env);
+      const { results } = await env.DB.prepare('SELECT * FROM leads ORDER BY created DESC LIMIT 500').all();
+      return out({ ok: true, leads: results.map((r) => { let f = {}; try { f = JSON.parse(r.extra); } catch (e) {} return { id: r.id, ref: 'BB-' + r.id.slice(0, 6).toUpperCase(), created: r.created, type: r.type, name: r.name, company: r.company, phone: r.phone, email: r.email, message: r.message, f, lang: r.lang, st: r.st }; }) });
+    }
+    case 'lead_set': {
+      needPost(req, url);
+      const s = await needAuth(req, env); needCsrf(req, s);
+      const b = await readJson(req);
+      const id = String(b.id || ''); if (!ID_RE.test(id)) fail('invalid', 422, { field: 'id' });
+      if (b.st !== 'new' && b.st !== 'done') fail('invalid', 422, { field: 'st' });
+      await ensureLeads(env);
+      const r = await env.DB.prepare('UPDATE leads SET st=? WHERE id=?').bind(b.st, id).run();
+      if (!r.meta.changes) fail('not_found', 404);
+      return out({ ok: true });
+    }
+    case 'lead_del': {
+      needPost(req, url);
+      const s = await needAuth(req, env); needCsrf(req, s);
+      const b = await readJson(req);
+      const id = String(b.id || ''); if (!ID_RE.test(id)) fail('invalid', 422, { field: 'id' });
+      await ensureLeads(env);
+      const r = await env.DB.prepare('DELETE FROM leads WHERE id=?').bind(id).run();
+      if (!r.meta.changes) fail('not_found', 404);
       return out({ ok: true });
     }
     case 'upload': {

@@ -38,3 +38,18 @@ CREATE TABLE IF NOT EXISTS images (
   size INTEGER NOT NULL,
   created INTEGER NOT NULL
 );
+-- Partnership / quote requests from the website form (the Worker also creates this table by itself on first use).
+CREATE TABLE IF NOT EXISTS leads (
+  id TEXT PRIMARY KEY,
+  created INTEGER NOT NULL,
+  type TEXT NOT NULL,
+  name TEXT NOT NULL,
+  company TEXT NOT NULL DEFAULT '',
+  phone TEXT NOT NULL,
+  email TEXT NOT NULL DEFAULT '',
+  message TEXT NOT NULL DEFAULT '',
+  extra TEXT NOT NULL DEFAULT '{}',
+  lang TEXT NOT NULL DEFAULT 'ar',
+  st TEXT NOT NULL DEFAULT 'new'
+);
+CREATE INDEX IF NOT EXISTS leads_c ON leads (created DESC);
