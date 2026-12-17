@@ -631,6 +631,9 @@ html[lang=en] .band.b-open h1{font-size:clamp(28px,3.9vw,62px);max-width:24ch}
  .b-open::before,html[dir=rtl] .b-open::before{inset:auto -4% -4% -4%;width:auto;height:72%;background:radial-gradient(ellipse 85% 70% at 50% 72%,rgba(28,14,4,.8) 0%,rgba(28,14,4,.5) 55%,rgba(28,14,4,0) 82%)}
  .band.b-open h1,html[lang=en] .band.b-open h1{font-size:clamp(27px,8vw,44px)}
 }
+
+#contact .soc a.ic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;border-radius:50%}
+#bp .bpa a.ic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;border-radius:50%}
 </style>
 </head>
 <body>
@@ -872,6 +875,9 @@ Object.keys(SC).forEach(k=>{if(k in CFG&&SC[k]!=null)CFG[k]=SC[k]});
 const LEADAPI=CFG.leadApi||(SC.newsApi?SC.newsApi.replace(/\/news\/?$/,'/lead'):'');
 const okU=u=>/^https?:\/\//i.test(u||''),okA=u=>/^(https?:\/\/|assets\/)/i.test(u||'');
 const loc=o=>o&&(o[lang]||o.en||o.ar)||'';
+const SVGI={instagram:'<path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.2-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/>',x:'<path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.5l11.2 14.5Z"/>',tiktok:'<path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9.2a6.2 6.2 0 1 0 5.4 6.2V8.7a7.6 7.6 0 0 0 4.4 1.4V6.8a4.4 4.4 0 0 1-4.4-4.8Z"/>'};
+const sico=x=>{const n=String(x.n||'').toLowerCase().replace(/[^a-z]/g,'');const k=n==='twitter'?'x':n;const d=SVGI[k];if(!d)return `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n||x.h||'')}</a>`;
+ const t=esc((x.n||'')+(x.h?' '+x.h:''));return `<a class="ic" href="${esc(x.u)}" target="_blank" rel="noopener" aria-label="${t}" title="${t}"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">${d}</svg></a>`};
 const BC=i=>Object.assign({order:[],social:[]},(CFG.brands||[])[i]||{});
 
 /* ---- group in numbers: shown only when at least three approved figures exist ---- */
@@ -887,7 +893,7 @@ function renderContact(){const L=T[lang],rows=[];
  if(CFG.email)rows.push([L.em,`<a href="mailto:${esc(CFG.email)}">${esc(CFG.email)}</a>`]);
  const ad=loc(CFG.addr);if(ad)rows.push([L.lo,esc(ad)]);
  const so=(CFG.social||[]).filter(x=>x&&okU(x.u));
- if(so.length)rows.push([L.so,`<span class="soc">${so.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)}${x.h?` <bdi dir="ltr">${esc(x.h)}</bdi>`:''}</a>`).join('')}</span>`]);
+ if(so.length)rows.push([L.so,`<span class="soc">${so.map(sico).join('')}</span>`]);
  $('#cdl').innerHTML=rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
 
 /* ---- about: milestones, people, profile files (each appears only once it has content) ---- */
@@ -917,7 +923,7 @@ function brandHTML(i){const L=T[lang],b=BC(i),orders=(b.order||[]).filter(x=>okU
  ${sec(L.bp_prod,`<div class="bpp">${THUMB[i].map(k=>`<img src="${IM[k]}" alt="" loading="lazy">`).join('')}</div>`)}
  ${orders.length?sec(L.bp_ch,`<div class="bpa">${orders.map((x,j)=>link(x,j?'':'pr')).join('')}</div>`):''}
  ${loc2}
- ${soc.length?sec(L.bp_acc,`<div class="bpa">${soc.map(x=>link(x)).join('')}</div>`):''}
+ ${soc.length?sec(L.bp_acc,`<div class="bpa">${soc.map(sico).join('')}</div>`):''}
  ${sec(L.bp_ct,`<div class="bpa">${CFG.phone?`<a href="tel:${esc(String(CFG.phone).replace(/[^0-9+]/g,''))}" dir="ltr">${esc(CFG.phone)}</a>`:''}<a class="pr" href="#contact">${L.bp_cg}</a></div>`)}</div>`}
 function openBrand(i){bp.className='s'+i;bp.innerHTML=brandHTML(i);if(!bp.open)bp.showModal();bp.scrollTop=0}
 function routeBrand(){const m=location.hash.match(/^#brand-([0-4])$/);if(m)openBrand(+m[1]);else if(bp.open)bp.close()}
