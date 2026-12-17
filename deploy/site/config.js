@@ -9,7 +9,7 @@ window.SITE_CONFIG = {
 
   /* ---- Optional. Remove the comment marks around a block once management approves its content. ----
 
-  // Contact (phone, address and Instagram are already set inside the page; override or add here):
+  // Contact (phone, address, Instagram, X and TikTok are already set inside the page; override or add here):
   , phone: "920031878"
   , email: "info@example.com"                       // hidden while empty
   , addr: { ar: "الرياض - الورود", en: "Riyadh – Al Wurud" }

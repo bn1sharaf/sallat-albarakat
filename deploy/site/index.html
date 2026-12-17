@@ -864,9 +864,9 @@ const SC=window.SITE_CONFIG||{};
 const CFG={
  phone:'920031878',email:'',
  addr:{ar:'الرياض - الورود',en:'Riyadh – Al Wurud'},
- social:[{n:'Instagram',h:'@pizzainnsaudi',u:'https://www.instagram.com/pizzainnsaudi/'}],
+ social:[{n:'Instagram',h:'@pizzainnsaudi',u:'https://www.instagram.com/pizzainnsaudi/'},{n:'X',h:'@pizzainnsaudi',u:'https://x.com/pizzainnsaudi'},{n:'TikTok',h:'@pizzainnsaudi',u:'https://www.tiktok.com/@pizzainnsaudi'}],
  stats:[],statsDate:{ar:'',en:''},timeline:[],team:[],profile:{ar:'',en:''},
- brands:[{kind:'branches',social:[{n:'Instagram',h:'@pizzainnsaudi',u:'https://www.instagram.com/pizzainnsaudi/'}]},{},{kind:'cloud'},{},{}],
+ brands:[{kind:'branches',social:[{n:'Instagram',h:'@pizzainnsaudi',u:'https://www.instagram.com/pizzainnsaudi/'},{n:'X',h:'@pizzainnsaudi',u:'https://x.com/pizzainnsaudi'},{n:'TikTok',h:'@pizzainnsaudi',u:'https://www.tiktok.com/@pizzainnsaudi'}]},{},{kind:'cloud'},{},{}],
  leadApi:''};
 Object.keys(SC).forEach(k=>{if(k in CFG&&SC[k]!=null)CFG[k]=SC[k]});
 const LEADAPI=CFG.leadApi||(SC.newsApi?SC.newsApi.replace(/\/news\/?$/,'/lead'):'');
