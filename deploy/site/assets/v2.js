@@ -557,7 +557,7 @@ async function boot() {
         .to(nm, { x: () => sgn() * W.w * .08, rotateY: () => -sgn() * 38, z: -300, autoAlpha: 0, duration: tl.labels.half, ease: 'sine.in' }, 'half');
     })];
   });
-  blocks[6] = [new Block($('.js-gb'), [.18, .38, 1.5, 2], (tl, el) => {
+  blocks[6] = [new Block($('.js-gb'), [.15, .32, .76, .94], (tl, el) => {
     const els = [...el.querySelectorAll('.eyebrow, .t, .p, .btns')]; fadeUp(tl, els, 0, .12); outHalf(tl, els);
   })];
 
