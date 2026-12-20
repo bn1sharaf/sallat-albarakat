@@ -75,6 +75,7 @@ const LEAD_TYPES = {
   sale: ['brand', 'city'],
   intl: ['brand', 'country'],
   partner: [],
+  contact: [],
   site: ['city', 'district', 'area', 'link'],
   quote: ['city', 'date', 'guests', 'budget', 'brands'],
 };
@@ -116,7 +117,7 @@ function cleanLead(b) {
   if (type === 'quote' && !extra.city) fail('invalid', 422, { field: 'city' });
   if ((type === 'sale' || type === 'intl') && !extra.brand) fail('invalid', 422, { field: 'brand' });
   if (type === 'site' && !extra.city) fail('invalid', 422, { field: 'city' });
-  if (type === 'partner' && !message && !company) fail('invalid', 422, { field: 'message' });
+  if ((type === 'partner' || type === 'contact') && !message && !company) fail('invalid', 422, { field: 'message' });
   const lang = b.lang === 'en' ? 'en' : 'ar';
   return { type, name, phone, email, company, message, extra, lang };
 }

@@ -634,6 +634,18 @@ html[lang=en] .band.b-open h1{font-size:clamp(28px,3.9vw,62px);max-width:24ch}
 
 #contact .soc a.ic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;border-radius:50%}
 #bp .bpa a.ic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;border-radius:50%}
+
+dialog#fmd{border:0;border-radius:28px;width:min(760px,94vw);max-height:92svh;padding:clamp(18px,3vw,34px);overflow:auto;background:var(--bg0,#130D08);color:var(--fg);margin:auto;position:relative}
+dialog#fmd::backdrop{background:rgba(10,6,3,.72);backdrop-filter:blur(6px)}
+dialog#fmd[open]{animation:pop .5s cubic-bezier(.2,1.2,.3,1)}
+dialog#fmd .x{position:sticky;top:0;float:inline-end;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--fg);font-size:22px;cursor:pointer;z-index:2}
+dialog#fmd #ptypes{margin-top:8px}
+dialog#fmd #pf,dialog#fmd #pdone{margin-top:14px}
+dialog#fmd.m-contact #ptypes,dialog#fmd.m-contact #pfb{display:none}
+dialog#fmd .fmt h3{font-size:clamp(26px,3.2vw,40px);margin:8px 0 6px}
+dialog#fmd.m-contact .fmt{display:none}
+dialog#fmd .ptypes{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;transform:none!important}
+dialog#fmd .ptype{transform:none!important;opacity:1!important}
 </style>
 <script>(function(){var r=document.documentElement,ok=!/[?&]legacy\b/.test(location.search);if(ok){try{var c=document.createElement('canvas');ok=!!c.getContext('webgl2')}catch(e){ok=false}}if(ok)r.classList.add('v2')})()</script>
 <style id="v2css">
@@ -890,6 +902,7 @@ html.v2.past .ui{visibility:hidden!important}
 </section>
 </main>
 <dialog id="bp" aria-label="Brand"></dialog>
+<dialog id="fmd" aria-label="Form" data-lenis-prevent><button type="button" class="x" aria-label="Close">×</button><div class="fmt"><p class="kick" data-i="pt_k"></p><h3 class="disp" data-i="pt_t"></h3></div><div id="fmb"></div></dialog>
 <footer>
  <div class="r"><a class="logo" href="#hero"><img data-img="bb" alt="Blessings Basket"></a><ul><li><a href="#brands" data-i="n1"></a></li><li><a href="#about" data-i="n2"></a></li><li><a href="#partner" data-i="n6"></a></li><li data-nl hidden><a href="#news" data-i="n5"></a></li><li><a href="#contact" data-i="n4"></a></li></ul></div>
  <div class="r"><small data-i="ft"></small></div>
@@ -988,7 +1001,7 @@ Object.assign(T.en,{
  pg1:'Business opportunities',pg2:'Corporate and catering services',
  pt_sale:'Offer a brand for sale',pd_sale:'Offer your food brand to our group.',
  pt_intl:'Bring an international brand to Saudi Arabia',pd_intl:'Introduce a global brand to the Saudi market.',
- pt_partner:'Propose a partnership',pd_partner:'Share an idea for working together.',
+ pt_contact:'Contact us',pd_contact:'Leave your details and we will get back to you.',pt_partner:'Propose a partnership',pd_partner:'Share an idea for working together.',
  pt_site:'Offer a site for rent',pd_site:'Suggest a location for a branch or a kitchen.',
  pt_quote:'Request a quote',pd_quote:'For companies, schools and events.',
  pf_name:'Full name',pf_phone:'Mobile number',pf_email:'Email (optional)',pf_company:'Company (optional)',pf_brand:'Brand name',pf_city:'City',pf_country:'Country of origin',
@@ -1009,7 +1022,7 @@ Object.assign(T.ar,{
  pg1:'فرص الأعمال',pg2:'خدمات الشركات والضيافة',
  pt_sale:'عرض علامة للبيع',pd_sale:'اعرض علامتك الغذائية على مجموعتنا.',
  pt_intl:'جلب علامة عالمية إلى السعودية',pd_intl:'عرّفنا بعلامة عالمية للسوق السعودي.',
- pt_partner:'اقتراح شراكة',pd_partner:'شاركنا فكرة للعمل معًا.',
+ pt_contact:'تواصل معنا',pd_contact:'اترك بياناتك وسنتواصل معك.',pt_partner:'اقتراح شراكة',pd_partner:'شاركنا فكرة للعمل معًا.',
  pt_site:'عرض موقع للإيجار',pd_site:'اقترح موقعًا لفرع أو مطبخ.',
  pt_quote:'اطلب عرض سعر',pd_quote:'للشركات والمدارس والفعاليات.',
  pf_name:'الاسم الكامل',pf_phone:'رقم الجوال',pf_email:'البريد الإلكتروني (اختياري)',pf_company:'الشركة (اختياري)',pf_brand:'اسم العلامة',pf_city:'المدينة',pf_country:'بلد المنشأ',
@@ -1088,7 +1101,7 @@ addEventListener('hashchange',routeBrand);
 
 /* ---- partnerships: choose a purpose, fill a short form, the request reaches the team ---- */
 const PT={type:'',ref:'',t0:0,busy:false};
-const PF={sale:[['brand','pf_brand',1,'text'],['city','pf_city',0,'text']],intl:[['brand','pf_brand',1,'text'],['country','pf_country',0,'text']],partner:[],
+const PF={sale:[['brand','pf_brand',1,'text'],['city','pf_city',0,'text']],intl:[['brand','pf_brand',1,'text'],['country','pf_country',0,'text']],partner:[],contact:[],
  site:[['city','pf_city',1,'text'],['district','pf_district',0,'text'],['area','pf_area',0,'number'],['link','pf_link',0,'url']],
  quote:[['city','pf_city',1,'text'],['date','pf_date',0,'date'],['guests','pf_guests',0,'number'],['budget','pf_budget',0,'text']]};
 const ptCard=(k,j)=>`<button type="button" class="ptype" role="radio" aria-checked="false" data-pt="${k}">${j?`<span class="n">0${j}</span>`:''}<b data-i="pt_${k}"></b><small data-i="pd_${k}"></small></button>`;
@@ -1100,7 +1113,7 @@ function paintForm(){const t=PT.type,f=$('#pf');
  $('#pft').dataset.i='pt_'+t;
  $('#pfg').innerHTML=[['name','pf_name',1,'text'],['phone','pf_phone',1,'tel'],['email','pf_email',0,'email'],['company','pf_company',0,'text'],...PF[t]].map(fld).join('')+
   (t=='quote'?`<div class="fld w"><span data-i="pf_brands"></span><div class="bchk">${[0,1,2,3,4].map(i=>`<label><input type="checkbox" name="brands" value="${i}"><span data-i="bs${i}"></span></label>`).join('')}</div></div>`:'')+
-  `<label class="fld w"><span data-i="pf_msg"></span><textarea name="message" maxlength="2000"${t=='partner'?' data-req="1"':''}></textarea></label>`;
+  `<label class="fld w"><span data-i="pf_msg"></span><textarea name="message" maxlength="2000"${t=='partner'||t=='contact'?' data-req="1"':''}></textarea></label>`;
  $('#pfe').textContent='';PT.t0=Date.now();txt()}
 function pfErr(k){$('#pfe').textContent=T[lang][k]||k}
 function renderPartner(){const d=$('#pdone');if(!d.hidden)$('#pdp').textContent=T[lang].ok_p.replace('{ref}',PT.ref);
@@ -1131,6 +1144,24 @@ $('#pf').addEventListener('submit',async ev=>{ev.preventDefault();if(PT.busy)ret
 
 function renderExtras(){renderNumbers();renderContact();renderAbout();renderPartner();const b=$('#pfs');if(b&&!PT.busy)b.textContent=T[lang].pf_send}
 routeBrand();
+
+/* ---- the form opens in a dialog from the "be a partner" / "contact us" buttons ---- */
+(function(){const fd=$('#fmd'),sec=$('#partner');if(!fd)return;
+ const parts=()=>[$('#ptypes'),$('#pf'),$('#pdone')];
+ function open(mode){const bp=$('#bp');if(bp&&bp.open)bp.close();
+  parts().forEach(n=>$('#fmb').appendChild(n));
+  fd.classList.toggle('m-contact',mode=='contact');
+  PT.type=mode=='contact'?'contact':'';paintForm();
+  if(!fd.open)fd.showModal();txt();
+  const i=fd.querySelector('#pfg input');if(i&&mode=='contact')setTimeout(()=>i.focus({preventScroll:true}),60)}
+ function back(){parts().forEach(n=>sec.appendChild(n));PT.type='';paintForm()}
+ fd.addEventListener('close',back);
+ fd.addEventListener('click',e=>{if(e.target===fd||e.target.closest('.x'))fd.close()});
+ $('#pdagain').addEventListener('click',()=>{if(fd.classList.contains('m-contact'))fd.close()},true);
+ window.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#contact"],a[href="#partner"]');
+  if(!a||!a.matches('.btn,.vb,.hghost,.pr'))return;
+  e.preventDefault();e.stopImmediatePropagation();open(a.getAttribute('href')=='#contact'?'contact':'partner')},true);
+ window.__openForm=open})();
 
 setLang('ar');
 
