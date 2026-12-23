@@ -638,7 +638,7 @@ html[lang=en] .band.b-open h1{font-size:clamp(28px,3.9vw,62px);max-width:24ch}
 dialog#fmd{border:0;border-radius:28px;width:min(760px,94vw);max-height:92svh;padding:clamp(18px,3vw,34px);overflow:auto;background:var(--bg0,#130D08);color:var(--fg);margin:auto;position:relative}
 dialog#fmd::backdrop{background:rgba(10,6,3,.72);backdrop-filter:blur(6px)}
 dialog#fmd[open]{animation:pop .5s cubic-bezier(.2,1.2,.3,1)}
-dialog#fmd .x{position:sticky;top:0;float:inline-end;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--fg);font-size:22px;cursor:pointer;z-index:2}
+dialog#fmd .x{position:absolute;top:12px;inset-inline-start:12px;float:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--fg);font-size:22px;cursor:pointer;z-index:2}
 dialog#fmd #ptypes{margin-top:8px}
 dialog#fmd #pf,dialog#fmd #pdone{margin-top:14px}
 dialog#fmd.m-contact #ptypes,dialog#fmd.m-contact #pfb{display:none}
@@ -646,6 +646,10 @@ dialog#fmd .fmt h3{font-size:clamp(26px,3.2vw,40px);margin:8px 0 6px}
 dialog#fmd.m-contact .fmt{display:none}
 dialog#fmd .ptypes{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;transform:none!important}
 dialog#fmd .ptype{transform:none!important;opacity:1!important}
+dialog#fmd.m-form #ptypes{display:none}
+dialog#fmd.m-form .fmt{display:none}
+dialog#fmd #pf,dialog#fmd #pdone{transform:none!important;translate:none!important;opacity:1!important;margin-inline:0;width:auto}
+dialog#fmd{padding-top:clamp(58px,6vw,64px)}
 </style>
 <script>(function(){var r=document.documentElement,ok=!/[?&]legacy\b/.test(location.search);if(ok){try{var c=document.createElement('canvas');ok=!!c.getContext('webgl2')}catch(e){ok=false}}if(ok)r.classList.add('v2')})()</script>
 <style id="v2css">
@@ -1161,6 +1165,7 @@ routeBrand();
  window.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#contact"],a[href="#partner"]');
   if(!a||!a.matches('.btn,.vb,.hghost,.pr'))return;
   e.preventDefault();e.stopImmediatePropagation();open(a.getAttribute('href')=='#contact'?'contact':'partner')},true);
+ const _pf=paintForm;paintForm=function(){_pf();fd.classList.toggle('m-form',!!PT.type);fd.scrollTop=0};
  window.__openForm=open})();
 
 setLang('ar');
