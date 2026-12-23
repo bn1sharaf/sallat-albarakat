@@ -16,7 +16,7 @@ database_id = "34296d3f-4e53-4d68-a009-c55899c3f178"
 
 [vars]
 # Websites allowed to read the public news feed (comma separated).
-ALLOWED_ORIGINS = "https://new.b-basket.com,https://b-basket.com,https://www.b-basket.com"
+ALLOWED_ORIGINS = "https://bn1sharaf.github.io,https://new.b-basket.com,https://b-basket.com,https://www.b-basket.com"
 # Shown as "View site" inside the panel.
 SITE_URL = "https://new.b-basket.com"
 # PBKDF2 rounds for passwords (max 100000 on Cloudflare). Lower only if login hits a CPU-limit error.
